@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>entek.ai - Powering the Future of Energy with entek.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #0369a1;
+            --teal-accent: #0d9488;
+            --blue-gray: #64748b;
+            --light-teal: #0f766e;
+            --dark-blue: #0c4a6e;
+            --white: #ffffff;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --darker-blue: #1e3a8a;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .energy-gradient {
+            background: linear-gradient(135deg, var(--darker-blue) 0%, var(--primary-blue) 50%, var(--teal-accent) 100%);
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(13, 148, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(204, 251, 241, 0.05) 0%, transparent 50%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(3, 105, 161, 0.3);
+        }
+        
+        .energy-pulse {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .energy-pulse::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .energy-pulse:hover::before {
+            left: 100%;
+        }
+        
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-scroll {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-glow:focus {
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.3);
+            border-color: var(--teal-accent);
+        }
+        
+        .energy-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .energy-card:hover .energy-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--teal-accent);
+        }
+        
+        .stat-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--teal-accent), transparent);
+        }
+        
+        .bg-light-teal {
+            background-color: var(--light-teal);
+        }
+        
+        .bg-card-bg {
+            background-color: var(--card-bg);
+        }
+        
+        .text-primary-blue {
+            color: var(--primary-blue);
+        }
+        
+        .text-teal-accent {
+            color: var(--teal-accent);
+        }
+        
+        .text-blue-gray {
+            color: #94a3b8;
+        }
+        
+        .text-dark-blue {
+            color: var(--dark-blue);
+        }
+        
+        .bg-teal-accent {
+            background-color: var(--teal-accent);
+        }
+        
+        .bg-primary-blue {
+            background-color: var(--primary-blue);
+        }
+        
+        .border-teal-accent {
+            border-color: var(--teal-accent);
+        }
+        
+        /* Fix for dropdown options */
+        select option {
+            background-color: white;
+            color: var(--dark-blue);
+            padding: 8px;
+        }
+    </style>
+</head>
+<body class="bg-background">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2 w-80"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed w-full top-0 z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-card-bg p-2 rounded-xl shadow-sm">
+                        <img src="https://staging-supplier.entek.ai/entek_logo.png" alt="entek.ai logo" class="h-8">
+                    </div>
+                    <span class="heading-font text-xl font-bold text-white hidden md:block"></span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#solutions" class="text-white font-medium hover:text-teal-accent transition-colors hidden md:block">Solutions</a>
+                    <a href="#contact" class="text-white font-medium hover:text-teal-accent transition-colors hidden md:block">Contact</a>
+                    <button class="bg-teal-accent text-white font-medium py-2 px-5 rounded-lg hover:bg-primary-blue transition-all transform hover:scale-105 shadow-md energy-pulse">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-20 relative overflow-hidden energy-gradient hero-pattern">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-white floating"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-48 h-48 rounded-full bg-white floating" style="animation-delay: 2s;"></div>
+            <div class="absolute top-2/3 left-1/3 w-32 h-32 rounded-full bg-white floating" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <!-- Hero Content - Stacked Layout -->
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <div class="text-white stagger-animation">
+                    <div class="inline-block bg-white bg-opacity-20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                        <span class="text-sm font-medium text-white">Sustainable Energy Marketplace</span>
+                    </div>
+                    <h1 class="heading-font text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Powering the Future of <span class="text-white">Energy with entek.ai</span>
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto text-white">
+                        Transform your energy strategy with our innovative marketplace connecting businesses with cutting-edge sustainable energy solutions.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-12">
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center min-w-[120px]">
+                            <div class="text-2xl font-bold stat-counter text-white" data-target="500">0</div>
+                            <div class="text-sm opacity-80 text-white">Businesses</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center min-w-[120px]">
+                            <div class="text-2xl font-bold stat-counter text-white" data-target="25">0</div>
+                            <div class="text-sm opacity-80 text-white">MW Clean Energy</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center min-w-[120px]">
+                            <div class="text-2xl font-bold stat-counter text-white" data-target="85">0</div>
+                            <div class="text-sm opacity-80 text-white">% Cost Savings</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Section - Below Hero Content -->
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-card-bg rounded-2xl p-8 shadow-2xl border border-teal-accent border-opacity-20">
+                    <div class="text-center mb-6">
+                        <h3 class="heading-font text-2xl font-bold text-white">Begin Your Energy Transformation</h3>
+                        <p class="text-blue-gray mt-2">Complete the form to get started</p>
+                    </div>
+                    <form id="leadForm" class="space-y-5">
+                        <!-- Name Field -->
+                        <div>
+                            <label for="name" class="block text-white font-medium mb-2">Name <span class="text-teal-accent">*</span></label>
+                            <input type="text" id="name" placeholder="Your full name" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white placeholder-blue-gray">
+                            <div id="nameError" class="error-message text-red-400 text-sm mt-1 hidden">Please enter your name</div>
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div>
+                            <label for="email" class="block text-white font-medium mb-2">Email <span class="text-teal-accent">*</span></label>
+                            <input type="email" id="email" placeholder="your.email@example.com" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white placeholder-blue-gray">
+                            <div id="emailError" class="error-message text-red-400 text-sm mt-1 hidden">Please enter a valid email address</div>
+                        </div>
+                        
+                        <!-- Phone Field -->
+                        <div>
+                            <label for="phone" class="block text-white font-medium mb-2">Phone <span class="text-teal-accent">*</span></label>
+                            <input type="tel" id="phone" placeholder="Your phone number" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white placeholder-blue-gray">
+                            <div id="phoneError" class="error-message text-red-400 text-sm mt-1 hidden">Please enter a valid phone number</div>
+                        </div>
+                        
+                        <!-- Company Field (Optional) -->
+                        <div>
+                            <label for="company" class="block text-white font-medium mb-2">Company <span class="text-blue-gray text-sm">(optional)</span></label>
+                            <input type="text" id="company" placeholder="Your company name" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white placeholder-blue-gray">
+                        </div>
+                        
+                        <!-- Interest Field -->
+                        <div>
+                            <label for="interest" class="block text-white font-medium mb-2">Interest <span class="text-teal-accent">*</span></label>
+                            <select id="interest" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white">
+                                <option value="" class="text-dark-blue">Select an option</option>
+                                <option value="Solar" class="text-dark-blue">Solar</option>
+                                <option value="EV Chargers" class="text-dark-blue">EV Chargers</option>
+                                <option value="LPG" class="text-dark-blue">LPG</option>
+                                <option value="Energy Management" class="text-dark-blue">Energy Management</option>
+                                <option value="Other" class="text-dark-blue">Other</option>
+                            </select>
+                            <div id="interestError" class="error-message text-red-400 text-sm mt-1 hidden">Please select your area of interest</div>
+                        </div>
+                        
+                        <!-- Message Field (Optional) -->
+                        <div>
+                            <label for="message" class="block text-white font-medium mb-2">Message <span class="text-blue-gray text-sm">(optional)</span></label>
+                            <textarea id="message" class="w-full px-4 py-3 bg-card-bg border border-blue-gray border-opacity-30 rounded-lg form-glow focus:outline-none transition-all text-white placeholder-blue-gray" rows="4" placeholder="Tell us about your energy needs..."></textarea>
+                        </div>
+                        
+                        <button type="submit" id="submitBtn" class="w-full bg-teal-accent text-white font-semibold py-3 px-4 rounded-lg hover:bg-primary-blue transition-all transform hover:scale-105 flex items-center justify-center shadow-md energy-pulse">
+                            <span>Submit Information</span>
+                            <svg id="loadingSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="text-white text-center">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-20 bg-card-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold text-white mb-4">Energy Solutions for Modern Businesses</h2>
+                <p class="text-xl text-blue-gray max-w-2xl mx-auto">Comprehensive sustainable energy solutions tailored to your specific needs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Solar Card -->
+                <div class="bg-background rounded-2xl p-8 card-hover energy-card group border border-teal-accent border-opacity-20 shadow-lg">
+                    <div class="energy-icon text-4xl text-teal-accent mb-6">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-white mb-4">Solar Energy</h3>
+                    <p class="text-blue-gray mb-6">Harness the power of the sun with advanced solar energy systems.</p>
+                    <div class="pt-4 border-t border-blue-gray border-opacity-20">
+                        <div class="flex justify-between text-sm text-blue-gray">
+                            <span>Commercial</span>
+                            <span>Industrial</span>
+                            <span>Storage</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- EV Chargers Card -->
+                <div class="bg-background rounded-2xl p-8 card-hover energy-card group border border-teal-accent border-opacity-20 shadow-lg">
+                    <div class="energy-icon text-4xl text-teal-accent mb-6">
+                        <i class="fas fa-charging-station"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-white mb-4">EV Charging</h3>
+                    <p class="text-blue-gray mb-6">Future-proof with comprehensive electric vehicle charging infrastructure.</p>
+                    <div class="pt-4 border-t border-blue-gray border-opacity-20">
+                        <div class="flex justify-between text-sm text-blue-gray">
+                            <span>Fast Charging</span>
+                            <span>Smart Systems</span>
+                            <span>Fleet Solutions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LPG Card -->
+                <div class="bg-background rounded-2xl p-8 card-hover energy-card group border border-teal-accent border-opacity-20 shadow-lg">
+                    <div class="energy-icon text-4xl text-teal-accent mb-6">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-white mb-4">LPG Solutions</h3>
+                    <p class="text-blue-gray mb-6">Clean, efficient LPG energy solutions for business operations.</p>
+                    <div class="pt-4 border-t border-blue-gray border-opacity-20">
+                        <div class="flex justify-between text-sm text-blue-gray">
+                            <span>Bulk Storage</span>
+                            <span>Safety Systems</span>
+                            <span>Automated</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Energy Management Card -->
+                <div class="bg-background rounded-2xl p-8 card-hover energy-card group border border-teal-accent border-opacity-20 shadow-lg">
+                    <div class="energy-icon text-4xl text-teal-accent mb-6">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-white mb-4">Energy Management</h3>
+                    <p class="text-blue-gray mb-6">Optimize consumption with intelligent energy management systems.</p>
+                    <div class="pt-4 border-t border-blue-gray border-opacity-20">
+                        <div class="flex justify-between text-sm text-blue-gray">
+                            <span>Monitoring</span>
+                            <span>Analytics</span>
+                            <span>Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 energy-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-5xl font-bold mb-2 stat-counter" data-target="500">0</div>
+                    <div class="text-lg opacity-90">Businesses Powered</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold mb-2 stat-counter" data-target="25">0</div>
+                    <div class="text-lg opacity-90">MW Clean Energy</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold mb-2 stat-counter" data-target="15000">0</div>
+                    <div class="text-lg opacity-90">Tons CO₂ Reduced</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold mb-2 stat-counter" data-target="85">0</div>
+                    <div class="text-lg opacity-90">% Cost Savings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="heading-font text-4xl font-bold text-white mb-4">Why Businesses Choose entek.ai</h2>
+                    <p class="text-xl text-blue-gray max-w-2xl mx-auto">Experience the benefits of partnering with the leading energy marketplace</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-teal-accent text-white p-2 rounded-lg mt-1">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Reduced Energy Costs</h3>
+                                <p class="text-blue-gray">Significantly lower energy expenses with optimized solutions and purchasing power.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary-blue text-white p-2 rounded-lg mt-1">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Sustainability Leadership</h3>
+                                <p class="text-blue-gray">Demonstrate commitment to environmental responsibility and corporate sustainability.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-darker-blue text-white p-2 rounded-lg mt-1">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Energy Security</h3>
+                                <p class="text-blue-gray">Ensure reliable energy supply with diversified solutions and backup systems.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card-bg rounded-2xl p-8 shadow-lg border border-teal-accent border-opacity-20">
+                        <h3 class="heading-font text-2xl font-bold text-white mb-6">Ready to Get Started?</h3>
+                        <p class="text-blue-gray mb-6">Join hundreds of businesses transforming their energy strategy with entek.ai</p>
+                        
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-teal-accent"></i>
+                                <span class="text-white">Free energy assessment</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-teal-accent"></i>
+                                <span class="text-white">Customized solution design</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-teal-accent"></i>
+                                <span class="text-white">Seamless implementation</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-teal-accent text-white font-semibold py-3 px-6 rounded-lg hover:bg-primary-blue transition-all transform hover:scale-105 energy-pulse">
+                            Begin Your Transformation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-card-bg text-white py-12 border-t border-blue-gray border-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="heading-font text-2xl font-bold mb-4 text-white">entek.ai</div>
+                    <p class="text-blue-gray">Your Sustainable Energy Marketplace Partner</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Solutions</h4>
+                    <ul class="space-y-2 text-blue-gray">
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">Solar Energy</a></li>
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">EV Charging</a></li>
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">LPG Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-blue-gray">
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="hover:text-teal-accent transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Contact</h4>
+                    <ul class="space-y-2 text-blue-gray">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@entek.ai</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-gray border-opacity-20 mt-8 pt-8 text-center text-blue-gray">
+                <p>© 2023 entek.ai. All rights reserved. Powering a sustainable future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thank You Page (Hidden by default) -->
+    <div id="thank-you-page" class="hidden min-h-screen energy-gradient flex items-center justify-center fixed inset-0 z-50">
+        <div class="bg-card-bg rounded-2xl shadow-2xl p-8 md:p-12 max-w-md w-full mx-4 text-center animate__animated animate__zoomIn border border-teal-accent border-opacity-20">
+            <div class="w-20 h-20 bg-background rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2 class="heading-font text-3xl font-bold text-white mb-4">Thank You!</h2>
+            <p class="text-blue-gray mb-6">Your information has been submitted successfully. Our energy specialist will contact you shortly.</p>
+            <button id="back-to-form" class="bg-teal-accent hover:bg-primary-blue text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                Submit Another Response
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXqG3mp4N3q1ojupkoDGsxN1rAhgSLPQJpTX_5QrycGKpu23HchPfaLXKReKBsWJ8YCw/exec';
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const bgColor = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500'
+            }[type];
+            
+            const toast = document.createElement('div');
+            toast.id = toastId;
+            toast.className = `${bgColor} text-white p-4 rounded-lg shadow-lg flex items-start space-x-3 transition-all duration-300 opacity-0 transform translate-x-full`;
+            toast.innerHTML = `
+                <div class="flex-shrink-0 mt-0.5">
+                    ${type === 'success' ? '<i class="fas fa-check-circle"></i>' : ''}
+                    ${type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' : ''}
+                    ${type === 'info' ? '<i class="fas fa-info-circle"></i>' : ''}
+                    ${type === 'warning' ? '<i class="fas fa-exclamation-triangle"></i>' : ''}
+                </div>
+                <div class="flex-1">${message}</div>
+                <button onclick="document.getElementById('${toastId}').remove()" class="flex-shrink-0 ml-2">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-x-full');
+                toast.classList.add('opacity-100', 'translate-x-0');
+            }, 10);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (document.getElementById(toastId)) {
+                    toast.classList.remove('opacity-100', 'translate-x-0');
+                    toast.classList.add('opacity-0', 'translate-x-full');
+                    setTimeout(() => {
+                        if (document.getElementById(toastId)) {
+                            document.getElementById(toastId).remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.classList.add('hidden');
+            });
+            
+            // Validate name
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                document.getElementById('nameError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate phone
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            if (!phone || !phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+                document.getElementById('phoneError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate interest
+            const interest = document.getElementById('interest').value;
+            if (!interest) {
+                document.getElementById('interestError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // Submit form data to Google Sheets
+        async function submitToGoogleSheets(formData) {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                return { status: 'success', message: 'Data saved successfully' };
+                
+            } catch (error) {
+                console.error('Error submitting to Google Sheets:', error);
+                throw error;
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('leadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showToast('Please fix the errors in the form', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            submitBtn.disabled = true;
+            loadingSpinner.classList.remove('hidden');
+            
+            try {
+                // Collect form data
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    company: document.getElementById('company').value.trim(),
+                    interest: document.getElementById('interest').value,
+                    message: document.getElementById('message').value.trim(),
+                    submitted_at: new Date().toISOString()
+                };
+                
+                // Submit to Google Sheets
+                await submitToGoogleSheets(formData);
+                
+                // Show success message
+                showToast('Your information has been submitted successfully!', 'success');
+                
+                // Reset form
+                document.getElementById('leadForm').reset();
+                
+                // Show thank you page after a short delay
+                setTimeout(() => {
+                    document.getElementById('thank-you-page').classList.remove('hidden');
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                showToast('Sorry, there was an error submitting your information. Please try again.', 'error');
+            } finally {
+                // Reset loading state
+                submitBtn.disabled = false;
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+        // Back to form button
+        document.getElementById('back-to-form').addEventListener('click', () => {
+            document.getElementById('thank-you-page').classList.add('hidden');
+        });
+
+        // Real-time validation for inputs
+        document.querySelectorAll('#leadForm input, #leadForm select').forEach(input => {
+            input.addEventListener('blur', () => {
+                if (input.id === 'name' && !input.value.trim()) {
+                    document.getElementById('nameError').classList.remove('hidden');
+                } else if (input.id === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!input.value.trim() || !emailRegex.test(input.value.trim())) {
+                        document.getElementById('emailError').classList.remove('hidden');
+                    }
+                } else if (input.id === 'phone') {
+                    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                    if (!input.value.trim() || !phoneRegex.test(input.value.trim().replace(/[\s\-\(\)]/g, ''))) {
+                        document.getElementById('phoneError').classList.remove('hidden');
+                    }
+                } else if (input.id === 'interest' && !input.value) {
+                    document.getElementById('interestError').classList.remove('hidden');
+                }
+            });
+            
+            input.addEventListener('input', () => {
+                if (input.id === 'name' && input.value.trim()) {
+                    document.getElementById('nameError').classList.add('hidden');
+                } else if (input.id === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (input.value.trim() && emailRegex.test(input.value.trim())) {
+                        document.getElementById('emailError').classList.add('hidden');
+                    }
+                } else if (input.id === 'phone') {
+                    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                    if (input.value.trim() && phoneRegex.test(input.value.trim().replace(/[\s\-\(\)]/g, ''))) {
+                        document.getElementById('phoneError').classList.add('hidden');
+                    }
+                } else if (input.id === 'interest' && input.value) {
+                    document.getElementById('interestError').classList.add('hidden');
+                }
+            });
+        });
+
+        // Animated counter
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounter(), 20);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Scroll effects
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('nav-scroll');
+                header.classList.remove('py-4');
+                header.classList.add('py-2');
+            } else {
+                header.classList.remove('nav-scroll');
+                header.classList.remove('py-2');
+                header.classList.add('py-4');
+            }
+            
+            // Trigger counter animation when stats section is in view
+            const statsSection = document.querySelector('.energy-gradient');
+            const statsPosition = statsSection.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if (statsPosition < screenPosition) {
+                animateCounter();
+            }
+        });
+
+        // Initialize
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+                console.log('Google Apps Script connection test completed');
+            } catch (error) {
+                console.log('Google Apps Script connection test completed (no-cors mode)');
+            }
+        });
+    </script>
+</body>
+</html>
